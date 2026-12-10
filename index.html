@@ -1,0 +1,50 @@
+<style id="cxp-app-grid">
+/* ===== 1) Mode chart & Indikator Crypto Index Tracker (mobile/aplikasi): grid seperti "Pilih aset" ===== */
+.bpd-appbox{display:contents}
+.bpd-apptop{display:none}
+@media (max-width:767px), (orientation:landscape) and (pointer:coarse) and (max-height:500px){
+  html body :is(#cxp-dd-menu,#cxp-ind):not([hidden]){display:flex!important;flex-direction:column;gap:8px!important;padding:10px!important;border-radius:16px!important}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-apptop{display:block!important;margin:2px 4px 0!important;opacity:1!important;font:700 9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#64748b}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-apptop span{color:#38bdf8}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;padding:8px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:rgba(148,163,184,.06)}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox :is(.bpd-g,.bpd-list){display:contents!important}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox .bpd-gt{display:none!important}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox .bpd-opt{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:0;min-height:40px!important;padding:8px 4px!important;margin:0!important;border-radius:9px!important;border:1px solid rgba(148,163,184,.22)!important;background:rgba(0,0,0,.35)!important;color:#94a3b8;text-align:center}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox .bpd-opt :is(.bpd-box,small){display:none!important}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox .bpd-opt b{display:block;font:700 10.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox .bpd-opt.on{background:rgba(56,189,248,.16)!important;border-color:rgba(56,189,248,.6)!important;color:#38bdf8!important;box-shadow:0 0 10px rgba(56,189,248,.25)!important}
+  html body #cxp-ind .bpd-ft{display:flex;gap:6px;justify-content:space-between;padding:0 2px}
+  html body #cxp-ind .bpd-act{flex:1 1 0;padding:9px 10px;font-size:10px;text-align:center;border-radius:9px}
+  html.light body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox{border-color:rgba(15,23,42,.12);background:rgba(15,23,42,.03)}
+  html.light body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox .bpd-opt{background:#fff!important;border-color:rgba(15,23,42,.14)!important;color:#64748b}
+  html.light body :is(#cxp-dd-menu,#cxp-ind) .bpd-appbox .bpd-opt.on{background:rgba(37,99,235,.1)!important;border-color:rgba(37,99,235,.5)!important;color:#2563eb!important;box-shadow:none!important}
+}
+/* ===== 2) Sembunyikan keterangan di bawah U.S. STOCK DIRECTORY & FUNDAMENTAL MATRIX ===== */
+#sd-dir-card .sd-dir-head p{display:none!important}
+</style>
+<script>
+/* Bungkus pilihan Mode chart & Indikator ke satu kotak grid (tombol asli dipindah, klik tetap jalan) */
+(function(){
+  function wrap(menu, title){
+    if(!menu || menu.querySelector('.bpd-appbox')) return;
+    var groups = menu.querySelectorAll(':scope > .bpd-g');
+    if(!groups.length) return;
+    if(title && !menu.querySelector('.bpd-apptop')){
+      var t = document.createElement('div');
+      t.className = 'bpd-gt bpd-apptop';
+      t.textContent = title;
+      menu.insertBefore(t, menu.firstChild);
+    }
+    var box = document.createElement('div');
+    box.className = 'bpd-appbox';
+    groups[0].parentNode.insertBefore(box, groups[0]);
+    groups.forEach(function(g){ box.appendChild(g); });
+  }
+  function run(){
+    var dd = document.getElementById('cxp-dd-menu');
+    if(dd) wrap(dd, 'Pilih mode chart · ' + dd.querySelectorAll('[data-type]').length + ' mode');
+    wrap(document.getElementById('cxp-ind'), null);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
